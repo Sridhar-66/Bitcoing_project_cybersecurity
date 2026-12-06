@@ -27,9 +27,10 @@ function ChainTabs({ tab, setTab, email, onSignOut }) {
 
 function Root() {
   const supabaseUrl = import.meta.env.VITE_SUPABASE_URL;
-  const supabaseAnonKey = import.meta.env.VITE_SUPABASE_ANON_KEY;
+  const supabasePublishableKey =
+    import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY || import.meta.env.VITE_SUPABASE_ANON_KEY;
   const [supabase] = useState(() => (
-    supabaseUrl && supabaseAnonKey ? createClient(supabaseUrl, supabaseAnonKey) : null
+    supabaseUrl && supabasePublishableKey ? createClient(supabaseUrl, supabasePublishableKey) : null
   ));
   const [tab, setTab] = useState("btc");
   const [session, setSession] = useState(null);
@@ -70,7 +71,7 @@ function Root() {
       <main className="auth-page">
         <section className="card auth-card">
           <h1>Authentication setup required</h1>
-          <p>Set VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY to enable sign-in.</p>
+          <p>Set VITE_SUPABASE_URL and VITE_SUPABASE_PUBLISHABLE_KEY to enable sign-in.</p>
         </section>
       </main>
     );

@@ -23,8 +23,8 @@ app.get("/api/health", (_, res) => res.json({ ok: true, mode: "live" }));
 
 async function requireAuth(req, res, next) {
   const supabaseUrl = process.env.SUPABASE_URL;
-  const supabaseAnonKey = process.env.SUPABASE_ANON_KEY;
-  if (!supabaseUrl || !supabaseAnonKey) {
+  const supabasePublishableKey = process.env.SUPABASE_PUBLISHABLE_KEY || process.env.SUPABASE_ANON_KEY;
+  if (!supabaseUrl || !supabasePublishableKey) {
     return res.status(503).json({ error: "Authentication is not configured on this server." });
   }
 
@@ -34,7 +34,7 @@ async function requireAuth(req, res, next) {
   try {
     const response = await fetch(`${supabaseUrl.replace(/\/+$/, "")}/auth/v1/user`, {
       headers: {
-        apikey: supabaseAnonKey,
+        apikey: supabasePublishableKey,
         Authorization: `Bearer ${token}`
       },
       signal: AbortSignal.timeout(10000)

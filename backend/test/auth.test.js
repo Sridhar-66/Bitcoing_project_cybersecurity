@@ -4,7 +4,7 @@ import { once } from "node:events";
 
 process.env.VERCEL = "1";
 process.env.SUPABASE_URL = "https://auth.test";
-process.env.SUPABASE_ANON_KEY = "test-anon-key";
+process.env.SUPABASE_PUBLISHABLE_KEY = "test-publishable-key";
 
 const originalFetch = globalThis.fetch;
 const authRequests = [];
@@ -50,5 +50,5 @@ test("API routes require a valid Supabase-authenticated session", async () => {
   });
   assert.equal(authenticated.status, 200);
   assert.equal(authRequests[0].Authorization, "Bearer test-access-token");
-  assert.equal(authRequests[0].apikey, "test-anon-key");
+  assert.equal(authRequests[0].apikey, "test-publishable-key");
 });

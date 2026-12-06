@@ -22,10 +22,10 @@ There are no payment gates or wallet-transfer features. User IDs are not resolve
 The public Solana RPC can rate-limit requests or have history-retention limits. For deep historical lookups, configure an archival RPC provider. The history view loads every signature available from the configured RPC in pages.
 
 ## Configure and run
-Create a Supabase project, enable email/password authentication, and configure its Site URL and redirect allowlist for the frontend deployment. Use the project's URL and anon/public key (never a service-role key):
+Create a Supabase project, enable email/password authentication, and configure its Site URL and redirect allowlist for the frontend deployment. Use the project's URL and publishable key (never a secret/service-role key):
 
-- In `frontend/.env`, set `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY`.
-- In `backend/.env`, set `SUPABASE_URL`, `SUPABASE_ANON_KEY`, and optionally `SOLANA_RPC_URL` and `PORT`.
+- In `frontend/.env`, set `VITE_SUPABASE_URL` and `VITE_SUPABASE_PUBLISHABLE_KEY`.
+- In `backend/.env`, set `SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY`, and optionally `SOLANA_RPC_URL` and `PORT`.
 - Set `VITE_API_URL` in the frontend only when the API is not available at the same origin or the Vite proxy.
 
 Then start the services:

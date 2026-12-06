@@ -4,12 +4,12 @@
 
 Node.js and npm are required for the frontend and backend. Rust, Solana CLI, and Anchor are only needed to build or deploy the optional Solana program.
 
-Create a Supabase project, enable email/password authentication, and configure its Site URL and redirect allowlist for the frontend. Set the project's URL and anon/public key:
+Create a Supabase project, enable email/password authentication, and configure its Site URL and redirect allowlist for the frontend. Set the project's URL and publishable key:
 
-- `frontend/.env`: `VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY`, and optionally `VITE_API_URL`.
-- `backend/.env`: `SUPABASE_URL`, `SUPABASE_ANON_KEY`, optionally `SOLANA_RPC_URL`, and `PORT`.
+- `frontend/.env`: `VITE_SUPABASE_URL`, `VITE_SUPABASE_PUBLISHABLE_KEY`, and optionally `VITE_API_URL`.
+- `backend/.env`: `SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY`, optionally `SOLANA_RPC_URL`, and `PORT`.
 
-Use the anon/public key, not the Supabase service-role key. The backend validates access tokens through Supabase Auth before serving API routes.
+Use the publishable key, not a secret/service-role key. The backend validates access tokens through Supabase Auth before serving API routes.
 
 ## Run locally
 
