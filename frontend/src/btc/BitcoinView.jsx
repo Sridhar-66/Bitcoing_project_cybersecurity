@@ -2,7 +2,8 @@ import React, { useState } from "react";
 import HistoryTable from "./HistoryTable.jsx";
 import FlowGraph from "./FlowGraph.jsx";
 import FlagPanel from "./FlagPanel.jsx";
-import { apiFetch } from "../api.js";
+
+const API = import.meta.env.VITE_API_URL || "";
 
 const NETWORKS = [
   { id: "testnet4", label: "Testnet 4" },
@@ -24,7 +25,7 @@ function validateQuery(q) {
   return "Please enter a valid Bitcoin address (bc1q… on Mainnet, tb1q… on Testnet) or a 64-character transaction id (TXID).";
 }
 
-export default function BitcoinView({ accessToken }) {
+export default function BitcoinView() {
   const [network, setNetwork] = useState("testnet4");
   const [query, setQuery] = useState("");
   const [hops, setHops] = useState(3);
@@ -46,17 +47,19 @@ export default function BitcoinView({ accessToken }) {
     setGraph(null);
     try {
       const [lk, tr] = await Promise.all([
-        apiFetch("/api/btc/lookup", accessToken, {
+        fetch(`${API}/api/btc/lookup`, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ network, query })
-        }),
-        apiFetch("/api/btc/trace", accessToken, {
+        }).then(r => r.json()),
+        fetch(`${API}/api/btc/trace`, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ network, query, hops: Number(hops) })
-        })
+        }).then(r => r.json())
       ]);
+      if (lk.error) throw new Error(lk.error);
+      if (tr.error) throw new Error(tr.error);
       setLedger(lk);
       setGraph(tr);
     } catch (err) {
