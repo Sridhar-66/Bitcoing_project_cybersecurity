@@ -2,7 +2,7 @@
   "name": "crypto-fraud-attribution-backend",
   "version": "1.0.0",
   "type": "module",
-  "scripts": {"dev": "node --watch src/server.js", "start": "node src/server.js"},
+  "scripts": {"dev": "node --watch src/server.js", "start": "node src/server.js", "test": "node --test"},
   "dependencies": {
     "@solana/web3.js": "^1.98.4",
     "cors": "^2.8.5",
